@@ -1,0 +1,419 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Join DonorConnect — India's trusted blood donation network. Register, schedule and donate blood to save lives.">
+    <title>DonorConnect — Donate Blood, Save Lives</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root{--brand:#c62828;--muted:#6b6f82}
+        *{box-sizing:border-box}
+        body{font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;background:linear-gradient(180deg,#fff5f5 0%,#ffecec 100%);color:#222;overflow-x:hidden}
+        a{color:var(--brand)}
+        .skip-link{position:absolute;left:-999px;top:auto;width:1px;height:1px;overflow:hidden}
+        .skip-link:focus{position:static;width:auto;height:auto;padding:8px 12px;background:#000;color:#fff;border-radius:6px}
+        @keyframes fadeInDown{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+        @keyframes slideInRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+        @keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
+        @keyframes float{0%,100%{transform:translateY(0px)}50%{transform:translateY(-15px)}}
+        @keyframes glow{0%,100%{box-shadow:0 0 10px rgba(198,40,40,0.3)}50%{box-shadow:0 0 20px rgba(198,40,40,0.6)}}
+        @keyframes shimmer{0%{background-position:-1000px 0}100%{background-position:1000px 0}}
+        /* Header: red background with white text for BloodConnect branding */
+        .site-header{background:linear-gradient(90deg,var(--brand),#d32f2f);border-bottom:1px solid rgba(0,0,0,0.08);animation:fadeInDown .6s ease-out;box-shadow:0 6px 20px rgba(0,0,0,0.08)}
+        .navbar-brand{font-weight:800;color:#fff;letter-spacing:.2px;transition:.3s ease}
+        .navbar-brand:hover{transform:scale(1.03);text-shadow:0 0 12px rgba(255,255,255,.06)}
+            .navbar-brand{font-weight:900;color:#fff;letter-spacing:.2px;transition:.3s ease;margin-right:14px;font-size:1.8rem}
+            .navbar-brand:hover{transform:scale(1.03);text-shadow:0 0 12px rgba(255,255,255,.06)}
+        .nav-link{color:rgba(255,255,255,0.95);font-weight:600;transition:.3s ease;position:relative}
+        .nav-link:hover{color:#fff;transform:translateY(-2px);opacity:0.95}
+        .navbar-toggler{border-color:rgba(255,255,255,0.15)}
+        .navbar-toggler-icon{filter:invert(1) brightness(2)}
+        .nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:var(--brand);transition:.3s ease}
+        .nav-link:hover::after{width:100%}
+        .hero{padding:64px 0;animation:fadeInUp .8s ease-out}
+        .hero-card{background:linear-gradient(180deg,#fff,#fafbfd);border-radius:16px;box-shadow:0 18px 50px rgba(47,49,78,0.06);overflow:hidden;transition:.5s ease;position:relative}
+        .hero-card::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(circle at 20% 50%, rgba(198,40,40,0.05), transparent 50%);pointer-events:none}
+        .hero-card:hover{box-shadow:0 25px 70px rgba(47,49,78,0.12);transform:translateY(-5px)}
+        .hero-left{padding:36px;animation:slideInRight .8s ease-out .2s both}
+        .hero h1{font-size:2rem;margin-bottom:12px;line-height:1.08;animation:fadeInUp .8s ease-out .3s both;background:linear-gradient(135deg,var(--brand),#ff5252);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+        .hero p{color:var(--muted);font-size:1.05rem;margin-bottom:20px;animation:fadeInUp .8s ease-out .4s both}
+        .btn-cta{background:linear-gradient(135deg,var(--brand),#ff5252);border:none;color:#fff;border-radius:10px;padding:12px 18px;font-weight:700;transition:.4s cubic-bezier(.34,1.56,.64,1);cursor:pointer;position:relative;overflow:hidden;animation:fadeInUp .8s ease-out .5s both}
+        .btn-cta::before{content:'';position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(255,255,255,.3);border-radius:50%;transform:translate(-50%,-50%);transition:.6s ease}
+        .btn-cta:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(198,40,40,.4)}
+        .btn-cta:hover::before{width:300px;height:300px}
+        .btn-outline{background:#fff;border:2px solid #e9eef6;border-radius:10px;padding:10px 16px;transition:.4s ease;animation:fadeInUp .8s ease-out .5s both}
+        .btn-outline:hover{background:var(--brand);color:#fff;border-color:var(--brand);transform:translateY(-3px)}
+        .trust-strip{display:flex;gap:18px;align-items:center;padding:18px 24px;background:#fafbfd;border-top:1px solid #eef2f7}
+        .trust-item{display:flex;align-items:center;gap:10px;color:var(--muted);font-weight:600;animation:fadeInUp .8s ease-out .6s both;transition:.3s ease}
+        .trust-item:hover{color:var(--brand);transform:translateX(5px)}
+        .stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px}
+        .stat{background:#fff;padding:14px;border-radius:10px;box-shadow:0 8px 20px rgba(47,49,78,0.05);min-width:140px;transition:.4s cubic-bezier(.34,1.56,.64,1);animation:fadeInUp .8s ease-out calc(.6s + var(--index,0)*100ms) both}
+        .stat:hover{transform:translateY(-10px);box-shadow:0 15px 35px rgba(198,40,40,.2)}
+        .stat .num{font-weight:800;color:var(--brand);font-size:1.35rem}
+        .how{padding:44px 0}
+        .how-step{background:#fff;border-radius:12px;padding:18px;box-shadow:0 8px 30px rgba(47,49,78,0.04);transition:.5s ease;animation:fadeInUp .8s ease-out calc(.3s + var(--index,0)*150ms) both;position:relative;overflow:hidden}
+        .how-step::before{content:'';position:absolute;top:-50%;right:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(198,40,40,.05),transparent);opacity:0;transition:.6s ease;pointer-events:none}
+        .how-step:hover::before{opacity:1}
+        .how-step:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(47,49,78,.1)}
+        .footer{background:#0f1724;color:#f8fafc;padding:28px 0;margin-top:40px}
+        .footer a{color:#f8fafc;transition:.3s ease}
+        .footer a:hover{transform:scale(1.2);color:var(--brand)}
+        section{scroll-behavior:smooth}
+        h2{animation:fadeInUp .8s ease-out;position:relative;display:inline-block}
+        h2::after{content:'';position:absolute;bottom:-5px;left:0;width:0;height:3px;background:var(--brand);animation:slideInRight .6s ease-out .3s forwards}
+        .card{animation:fadeInUp .8s ease-out;border:none;border-radius:12px;background:linear-gradient(135deg,#fff,#fafbfd);transition:.5s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden}
+        .card::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transition:.6s ease}
+        .card:hover::before{left:100%}
+        .card:hover{transform:translateY(-8px);box-shadow:0 20px 40px rgba(198,40,40,.15)}
+        .card h5{color:var(--brand);font-weight:700;transition:.3s ease}
+        .card:hover h5{color:#ff5252}
+        @media (max-width:767px){.hero{padding:28px}.hero h1{font-size:1.5rem}}
+        @media (max-width:767px){.stats, .row.g-3 {flex-direction: column;}}
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg container">
+            
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <img src="{% static 'logo2.jpg' %}" alt="BloodConnect logo" style="width:48px;height:48px;object-fit:cover;border-radius:8px;" class="me-3">
+                <span>BloodConnect</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="{% url 'signup' %}">Sign up</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Login</a></li>
+                    <!-- <li class="nav-item"><a class="nav-link" href="{% url 'dashboard' %}">Dashboard</a></li> -->
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main" class="container" role="main">
+        <section class="hero">
+            <div class="hero-card row g-0 align-items-center">
+                <div class="col-lg-7 hero-left">
+                    <h1>Give life today — Donate blood, save thousands of tomorrows</h1>
+                    <p>BloodConnect is a trusted pan‑India network of hospitals, volunteers, and verified donors. Register, schedule and donate at a blood bank near you — safe, simple and secure.</p>
+
+                    <div class="d-flex flex-wrap gap-2 mt-3">
+                        <a class="btn btn-cta" href="{% url 'signup' %}" role="button" aria-label="Sign up to become a donor">Donate Now</a>
+                        <a class="btn btn-outline" href="{% url 'login' %}" role="button" aria-label="Login to your account">Sign in</a>
+                    </div>
+
+                    <div class="trust-strip mt-4" aria-hidden="false">
+                        <div class="trust-item"><i class="fas fa-hospital fa-lg" style="color:var(--brand)"></i> Hospitals across India</div>
+                        <div class="trust-item"><i class="fas fa-user-check fa-lg" style="color:var(--brand)"></i> Verified Donors</div>
+                        <div class="trust-item"><i class="fas fa-shield-virus fa-lg" style="color:var(--brand)"></i> Safe screening</div>
+                    </div>
+
+                    <div class="stats mt-3" aria-label="Key highlights">
+                        <div class="stat">
+                            <div class="num">Easy</div>
+                            <div style="color:var(--muted)">Simple blood request process</div>
+                        </div>
+
+                        <div class="stat">
+                            <div class="num">Secure</div>
+                            <div style="color:var(--muted)">Verified donors & safe screening</div>
+                        </div>
+
+                        <div class="stat">
+                            <div class="num">Instant</div>
+                            <div style="color:var(--muted)">Quick matching & fast response</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5 d-none d-lg-block">
+                    <picture>
+                        <source srcset="{% static 'image.jpg' %}" type="image/jpg">
+                        <img src="{% static 'image.jpg' %}" alt="A volunteer donating blood" style="width:95%;height:100%;object-fit:cover;">
+                    </picture>
+                </div>
+            </div>
+        </section>
+
+        <section class="container mt-5" aria-labelledby="benefits-heading">
+            <h2 id="benefits-heading">How Our Platform Helps You</h2>
+
+            <div class="row g-3 mt-3">
+
+                <div class="col-md-4">
+                    <div class="card p-3" style="border-radius:12px">
+                        <h5>Health Benefits for Donors</h5>
+                        <p style="color:var(--muted)">Regular donation helps maintain healthy iron levels, supports heart health, and encourages a medical check-up every time you donate.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card p-3" style="border-radius:12px">
+                        <h5>Life-Saving Impact</h5>
+                        <p style="color:var(--muted)">One donation can save up to three lives — accident victims, patients undergoing surgery, or those with blood disorders.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card p-3" style="border-radius:12px">
+                        <h5>Quick Local Availability</h5>
+                        <p style="color:var(--muted)">Users can instantly find required blood units available in nearby hospitals and donation centers in their own locality.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card p-3" style="border-radius:12px">
+                        <h5>Free Health Screening</h5>
+                        <p style="color:var(--muted)">Every donation includes a free mini health check — blood pressure, hemoglobin, pulse and infection screening.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card p-3" style="border-radius:12px">
+                        <h5>Community Support</h5>
+                        <p style="color:var(--muted)">Becoming a donor builds a stronger, dependable local blood network that helps everyone in emergencies.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card p-3" style="border-radius:12px">
+                        <h5>Verified & Safe Access</h5>
+                        <p style="color:var(--muted)">All requests and donors are verified, ensuring safety, trust, and transparency for both donors and recipients.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <section class="container mt-5" id="donation-care">
+            <h2 class="mb-4">Blood Donation Eligibility & Care</h2>
+
+            <div class="row g-4">
+
+                <!-- Eligibility -->
+            <div class="col-md-4">
+                <div class="card p-3" style="border-radius:12px">
+                    <h5>Eligibility to Donate</h5>
+                    <ul style="color:#6b6f82; padding-left:18px;">
+                        <li>Age: 18–65 years</li>
+                        <li>Weight: Minimum 50 kg</li>
+                        <li>Hemoglobin: 12.5 g/dL or above</li>
+                        <li>No recent infections, fever, or cold</li>
+                        <li>Not on heavy medication</li>
+                        <li>No alcohol in last 24 hours</li>
+                        <li>At least 3 months since last donation</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Before Donation -->
+            <div class="col-md-4">
+                <div class="card p-3" style="border-radius:12px">
+                    <h5>Before Donation</h5>
+                    <ul style="color:#6b6f82; padding-left:18px;">
+                        <li>Eat a healthy meal 2–3 hours before donating</li>
+                        <li>Drink 2–3 glasses of water</li>
+                        <li>Avoid fatty or oily foods</li>
+                        <li>Get proper sleep the night before</li>
+                        <li>Carry a valid ID proof</li>
+                        <li>Wear loose, comfortable clothing</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- After Donation -->
+            <div class="col-md-4">
+                <div class="card p-3" style="border-radius:12px">
+                    <h5>After Donation</h5>
+                    <ul style="color:#6b6f82; padding-left:18px;">
+                        <li>Rest for 10–15 minutes</li>
+                        <li>Drink plenty of water & juices</li>
+                        <li>Eat something sweet or light</li>
+                        <li>Do not lift heavy weights for 24 hours</li>
+                        <li>Keep the bandage on for 3–4 hours</li>
+                        <li>If dizzy, lie down and raise your feet</li>
+                    </ul>
+                </div>
+            </div>
+
+            </div>
+        </section>
+
+        <section class="container mt-5" aria-labelledby="impact-heading">
+            <h2 id="impact-heading">Impact of Your Donation</h2>
+            <p style="color:var(--muted)">Every donation you make directly supports patients in need. Here’s how your contribution helps:</p>
+            <div class="row g-3 mt-3">
+                <div class="col-md-4">
+                    <div class="card p-3" style="border-radius:12px" data-aos="fade-up" data-aos-delay="100">
+                        <h5>Save Lives</h5>
+                        <p style="color:var(--muted)">One unit of blood can save up to three lives in emergencies or surgeries.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-3" style="border-radius:12px" data-aos="fade-up" data-aos-delay="200">
+                        <h5>Support Patients</h5>
+                        <p style="color:var(--muted)">Patients with anemia, cancer, or chronic illnesses rely on blood donations to survive.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-3" style="border-radius:12px" data-aos="fade-up" data-aos-delay="300">
+                        <h5>Strengthen Community</h5>
+                        <p style="color:var(--muted)">Building a local blood network ensures everyone can access blood during critical times.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="how container" aria-labelledby="how-heading">
+            <h2 id="how-heading" class="mb-4">How it works</h2>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="how-step text-center">
+                        <div class="mb-3"><i class="fas fa-user-plus fa-2x" style="color:var(--brand)"></i></div>
+                        <h3 style="font-size:1.1rem">Register</h3>
+                        <p class="mb-0" style="color:var(--muted)">Create your profile with verified details and save your preferences.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="how-step text-center">
+                        <div class="mb-3"><i class="fas fa-calendar-check fa-2x" style="color:var(--brand)"></i></div>
+                        <h3 style="font-size:1.1rem">Schedule</h3>
+                        <p class="mb-0" style="color:var(--muted)">Find nearby centers and book a safe donation slot.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="how-step text-center">
+                        <div class="mb-3"><i class="fas fa-hand-holding-heart fa-2x" style="color:var(--brand)"></i></div>
+                        <h3 style="font-size:1.1rem">Donate</h3>
+                        <p class="mb-0" style="color:var(--muted)">Donate in a hygienic environment and help save lives.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container mt-5" aria-labelledby="inspire-heading">
+            <h2 id="inspire-heading">Why donate with BloodConnect?</h2>
+            <div class="row g-3 mt-3">
+                <div class="col-md-4">
+                    <div class="card p-3">
+                        <h5>Trusted Network</h5>
+                        <p style="color:var(--muted)">Partner hospitals and health organizations across India ensure your donation goes where it's needed.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-3">
+                        <h5>Easy Scheduling</h5>
+                        <p style="color:var(--muted)">Book slots at certified centers near you — no confusion, no long queues.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-3">
+                        <h5>Safety & Screening</h5>
+                        <p style="color:var(--muted)">All donors are screened and centers follow strict safety protocols.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-start">
+            <div>
+                <h4 style="color:#fff">BloodConnect</h4>
+                <p style="color:#d1d5db;max-width:360px">Helping India build a resilient blood network. Reach out to partner hospitals or volunteer groups in your city.</p>
+            </div>
+            <div class="mt-3 mt-md-0">
+                <div style="color:#fff;font-weight:700">Contact</div>
+                <div style="color:#d1d5db">Email: support@bloodconnect.example</div>
+                <div style="color:#d1d5db">Phone: +91 98765 43210</div>
+            </div>
+            <div class="mt-3">
+                <h6 style="color:#fff">Follow Us</h6>
+                    <a href="#"><i class="fab fa-facebook fa-lg me-2"></i></a>
+                    <a href="#"><i class="fab fa-twitter fa-lg me-2"></i></a>
+                    <a href="#"><i class="fab fa-instagram fa-lg me-2"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // smooth scroll for in-page links
+        document.querySelectorAll('a[href^="#"]').forEach(a=>{
+            a.addEventListener('click', e=>{
+                const href = a.getAttribute('href');
+                if(href.length>1){
+                    e.preventDefault();
+                    document.querySelector(href)?.scrollIntoView({behavior:'smooth'});
+                }
+            })
+        });
+
+        // Intersection Observer for staggered animations on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = entry.target.dataset.animation || 'fadeInUp 0.8s ease-out forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Add animation to cards on scroll
+        document.querySelectorAll('.card, .how-step, .stat').forEach((el, idx) => {
+            el.style.setProperty('--index', idx);
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+
+        // Add parallax effect to hero image
+        const heroImage = document.querySelector('.hero-card img');
+        if (heroImage) {
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                heroImage.style.transform = `translateY(${scrolled * 0.3}px)`;
+            });
+        }
+
+        // Floating animation for elements with data-float attribute
+        const floatingEls = document.querySelectorAll('[data-float]');
+        floatingEls.forEach((el, idx) => {
+            el.style.animation = `float ${3 + idx * 0.5}s ease-in-out infinite`;
+        });
+
+        // Add hover glow effect for CTA buttons
+        const ctaButtons = document.querySelectorAll('.btn-cta');
+        ctaButtons.forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                btn.style.setProperty('--x', `${x}px`);
+                btn.style.setProperty('--y', `${y}px`);
+            });
+        });
+
+        // Add counter animation for stat numbers
+        const statNums = document.querySelectorAll('.stat .num');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !entry.target.dataset.counted) {
+                    entry.target.dataset.counted = 'true';
+                    const text = entry.target.textContent;
+                    entry.target.style.animation = 'pulse 0.6s ease-in-out';
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statNums.forEach(num => counterObserver.observe(num));
+    </script>
+</body>
+</html>

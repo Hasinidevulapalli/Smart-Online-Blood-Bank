@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>List of Donors — Blood Bank</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --brand: #c62828;
+            --muted: #6b6f82;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #f7f9fc 0%, #eef2f7 100%);
+        }
+
+        .page-header {
+            background: linear-gradient(90deg, var(--brand), #d32f2f);
+            color: #fff;
+            padding: 24px 0;
+            margin-bottom: 30px;
+        }
+
+        .page-header h1 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 0 8px 20px rgba(47, 49, 78, 0.05);
+            text-align: center;
+        }
+
+        .stat-card .num {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--brand);
+        }
+
+        .stat-card .label {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-top: 4px;
+        }
+
+        .table-container {
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(47, 49, 78, 0.06);
+            overflow: hidden;
+        }
+
+        .table {
+            margin: 0;
+        }
+
+        .table thead {
+            background: #f8f9fa;
+        }
+
+        .table thead th {
+            border: none;
+            color: var(--brand);
+            font-weight: 700;
+            padding: 16px;
+        }
+
+        .table tbody td {
+            border: 1px solid #eef2f7;
+            padding: 14px 16px;
+            vertical-align: middle;
+        }
+
+        .table tbody tr:hover {
+            background: #fafbfd;
+        }
+
+        .badge {
+            border-radius: 6px;
+            padding: 6px 10px;
+            font-weight: 600;
+        }
+
+        .badge-success {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+
+        .empty-state p {
+            color: var(--muted);
+        }
+
+        .btn-back {
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .stats-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .table {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="page-header">
+        <div class="container">
+            <div class="d-flex align-items-center gap-3">
+                <i class="fas fa-users fa-2x"></i>
+                <div>
+                    <h1>Registered Donors</h1>
+                    <p class="mb-0" style="opacity: 0.95;">View all active donors</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container py-4">
+        <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary btn-back">
+            <i class="fas fa-arrow-left me-2"></i> Back to Dashboard
+        </a>
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="num">{{ donors|length }}</div>
+                <div class="label">Total Donors</div>
+            </div>
+            <div class="stat-card">
+                <div class="num">{{ most_common }}</div>
+                <div class="label">Most Common Blood Group</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="num">{{ rare_groups }}</div>
+                <div class="label">Universal Donor (O-)</div>
+            </div>
+        </div>
+
+        {% if donors %}
+        <div class="table-container">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th><i class="fas fa-user me-2"></i>Donor Name</th>
+                        <th><i class="fas fa-birthday-cake me-2"></i>Age</th>
+                        <th><i class="fas fa-tint me-2"></i>Blood Group</th>
+                        <th><i class="fas fa-phone me-2"></i>Contact</th>
+                        <th><i class="fas fa-map-marker-alt me-2"></i>Address</th>
+                        <th><i class="fas fa-calendar me-2"></i>Last Donation</th>
+                        <th><i class="fas fa-heart me-2"></i>Donations</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for donor in donors %}
+                    <tr>
+                        <td><strong>{{ donor.donor_name }}</strong></td>
+                        <td>{{ donor.age|default:"—" }}</td>
+                        <td><span class="badge badge-success">{{ donor.blood_group }}</span></td>
+                        <td>{{ donor.contact_info }}</td>
+                        <td>{{ donor.address|truncatewords:5 }}</td>
+                        <td>{% if donor.last_donation_date %}{{ donor.last_donation_date|date:"d M Y" }}{% else %}<em
+                                style="color: var(--muted);">Never</em>{% endif %}</td>
+                        <td><strong style="color: var(--brand);">{{ donor.no_of_donations }}</strong></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <i class="fas fa-inbox"></i>
+            <h4>No Donors Found</h4>
+            <p>There are currently no registered donors in the system. Register your first donor to get started.</p>
+            <a href="{% url 'add_donor' %}" class="btn btn-primary mt-3">
+                <i class="fas fa-user-plus me-2"></i> Add Donor
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

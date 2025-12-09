@@ -1,0 +1,113 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Page Background */
+body {
+    background: #f7f7f7;
+}
+
+/* Main Heading */
+h1 {
+    text-align: center;
+    background: #f60330;
+    color: white;
+    padding: 20px;
+    font-size: 45px;
+    
+}
+
+/* Navbar */
+.navbar {
+    width: 100%;
+    background: rgba(255, 0, 0, 0.581);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.navbar ul li a {
+    color: white;
+    font-size: 18px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.navbar ul li a:hover {
+    color: yellow;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero-content h1 {
+    font-size: 40px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+/* Button */
+.btn {
+    background: #cc0000;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #990000;
+}
+
+/* Image */
+.small-img {
+    width: 900px;
+    height: auto;
+    margin-top: 30px;
+    border-radius: 10px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    box-shadow: 0px 0px 12px rgba(0,0,0,0.2);
+}
+
+.image-row {
+    display: flex;
+    justify-content: center; /* center horizontally */
+    gap: 15px; /* space between images */
+    flex-wrap: wrap; /* makes it responsive on small screens */
+}
+
+.image-row img {
+    width: 700px; /* or % for responsiveness */
+    height: 400px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
